@@ -6,7 +6,7 @@ Crimson Nano is an interactive, educational simulation of a chip whose nanoscale
 
 The idea builds on real research. In 2012, researchers at the University of North Carolina at Chapel Hill used lithography-made molds (the PRINT method) to cast soft, hemoglobin-loaded particles shaped like red blood cells. Crimson Nano shrinks that idea to the nanoscale. **All data on this site is simulated.** It does not predict real devices and it is not a medical tool.
 
-**Live site:** https://&lt;username&gt;.github.io/&lt;repository&gt;/
+**Live site:** https://aibestpractices.github.io/crimson-nano/ (tests: https://aibestpractices.github.io/crimson-nano/tests.html)
 
 ## How to run it
 

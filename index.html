@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crimson Nano: a chip that molds artificial red blood cells</title>
+  <meta name="description" content="An interactive simulation of a nanoscale chip that casts artificial red blood cells in electron-beam-written molds, then measures and sorts every cell.">
+  <meta name="theme-color" content="#B3122A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.38' cy='.34' r='.7'%3E%3Cstop offset='0' stop-color='%23ff7d8c'/%3E%3Cstop offset='.5' stop-color='%23d81e37'/%3E%3Cstop offset='1' stop-color='%236e0614'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Ccircle cx='16.5' cy='17' r='5.5' fill='%238e0a1e' opacity='.75'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Crimson Nano: a tiny chip that makes artificial blood">
+  <meta property="og:description" content="Design a nanoscale mold, expose it with electrons, sense every cell and decide if the batch is safe. All data is simulated.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">Skip to content</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="halftone halftone-a"></div>
+    <div class="halftone halftone-b"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <header class="site-header">
+    <canvas class="header-cells" id="header-cells" aria-hidden="true"></canvas>
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-name">Crimson Nano</span>
+        <span class="brand-tag">A tiny chip that makes artificial blood</span>
+      </a>
+      <nav class="steps-nav" aria-label="Steps and progress">
+        <ol class="steps">
+          <li><a class="step-pill" href="#design" data-step="design"><span class="step-num">1</span><span class="step-text"><span class="step-name">Design</span><span class="step-status" data-status="design">Default</span></span></a></li>
+          <li><a class="step-pill" href="#fabricate" data-step="fabricate"><span class="step-num">2</span><span class="step-text"><span class="step-name">Fabricate</span><span class="step-status" data-status="fab">Not run</span></span></a></li>
+          <li><a class="step-pill" href="#sense" data-step="sense"><span class="step-num">3</span><span class="step-text"><span class="step-name">Sense</span><span class="step-status" data-status="sense">Not run</span></span></a></li>
+          <li><a class="step-pill" href="#identify" data-step="identify"><span class="step-num">4</span><span class="step-text"><span class="step-name">Identify</span><span class="step-status" data-status="id">Not run</span></span></a></li>
+          <li><a class="step-pill step-pill-learn" href="#learn" data-step="learn"><span class="step-num" aria-hidden="true">?</span><span class="step-text"><span class="step-name">Learn</span><span class="step-status">The science</span></span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="page page-home" id="home" data-page="home" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-card glass">
+          <h1 id="hero-title" tabindex="-1">A chip that molds artificial red blood cells</h1>
+          <p class="lead">After severe blood loss, the brain can be starved of oxygen within minutes, and donated blood is not always on hand. One answer scientists are testing is artificial red blood cells: soft particles that carry hemoglobin, the protein that carries oxygen. In 2012, researchers at the University of North Carolina at Chapel Hill cast such particles in molds made by lithography. Crimson Nano is a simulation of a chip built on that idea, shrunk to the nanoscale.</p>
+          <ol class="hero-steps">
+            <li><span class="orb orb-gold" aria-hidden="true"></span><div><strong>Molds carved with electrons.</strong> A beam of electrons writes donut-shaped molds into a thin layer of resist on the chip, each about 1 micrometre across.</div></li>
+            <li><span class="orb orb-red" aria-hidden="true"></span><div><strong>Each mold casts one cell.</strong> Filled with a soft gel loaded with hemoglobin, then released as particles shaped like red blood cells. This is the step the UNC team showed in the lab.</div></li>
+            <li><span class="orb orb-pink" aria-hidden="true"></span><div><strong>Every cell is measured.</strong> Electrodes on the chip measure each particle as it flows past (impedance sensing), and faulty ones are rejected.</div></li>
+          </ol>
+          <p class="source-note">Based on: Chen K., Merkel T.J., DeSimone J.M. et al. "Low modulus biomimetic microgel particles with high loading of hemoglobin." <em>Biomacromolecules</em>, 2012. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3438367" target="_blank" rel="noopener">Read the study</a>. Artificial red blood cells are not yet approved for patients; the sensing step and all data on this site are simulated.</p>
+          <div class="actions">
+            <a class="btn" href="#design">Build the chip</a>
+            <a class="btn btn-ghost" href="#learn">How it works</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <canvas class="canvas3d hero-canvas" id="hero-canvas" tabindex="0" aria-label="Animated 3D chip. Artificial red blood cells rise out of donut-shaped molds on a pale resist plate, then flow along a glass channel past gold sensor electrodes. Faulty grey cells get a gold ring as the sensor flags them. Drag or use arrow keys to rotate."></canvas>
+          <figcaption class="legend-pill">
+            <span><i class="sw sw-mold"></i>Molds</span>
+            <span><i class="sw sw-cell"></i>Artificial blood cells</span>
+            <span><i class="sw sw-faulty"></i>Faulty cells (flagged)</span>
+            <span><i class="sw sw-gold"></i>Sensor electrodes</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="workspace" id="workspace">
+      <div class="sheet glass">
+
+        <!-- ===================== 1. DESIGN ===================== -->
+        <section class="page" id="design" data-page="design" aria-labelledby="design-title" hidden>
+          <p class="eyebrow">Step 1</p>
+          <h1 id="design-title" tabindex="-1">Design the mold</h1>
+          <p class="intro">Your chip is a square grid of donut-shaped hollows. Each hollow is a mold that casts one artificial red blood cell. Choose the size, the centre dimple and how close the molds sit.</p>
+
+          <div class="cols cols-design">
+            <div class="panel">
+              <h2>Mold settings</h2>
+              <div id="design-controls" class="controls"></div>
+              <button type="button" class="btn btn-ghost btn-small" id="design-reset">Reset to default design</button>
+            </div>
+
+            <div class="panel">
+              <div class="tabs" role="tablist" aria-label="Design views" data-tabs="design-views">
+                <button type="button" role="tab" id="tab-d3" aria-controls="view-d3" aria-selected="true">3D model</button>
+                <button type="button" role="tab" id="tab-dtop" aria-controls="view-dtop" aria-selected="false" tabindex="-1">Top view, to scale</button>
+              </div>
+              <div role="tabpanel" id="view-d3" aria-labelledby="tab-d3">
+                <canvas class="canvas3d" id="design-3d" tabindex="0" aria-label="3D model of the resist layer. Each crimson hollow is a mold that will cast one artificial blood cell. Drag or use arrow keys to rotate, scroll to zoom."></canvas>
+                <div class="view-foot"><p class="note">Each red hollow is a mold that will cast one artificial blood cell. Height exaggerated. Drag to rotate.</p><button type="button" class="btn btn-ghost btn-small" data-reset="design-3d">Reset view</button></div>
+              </div>
+              <div role="tabpanel" id="view-dtop" aria-labelledby="tab-dtop" hidden>
+                <canvas class="canvas2d" id="design-top" tabindex="0" aria-label="Top view of the mold to scale: crimson rings on a pale chip, with a scale bar. Scroll to zoom, drag to pan."></canvas>
+                <div class="view-foot"><p class="note">Drawn to scale. Scroll to zoom, drag to pan.</p><button type="button" class="btn btn-ghost btn-small" data-reset="design-top">Reset view</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Calculated values</h2>
+            <div class="tiles" id="design-metrics"></div>
+            <div id="design-warnings" aria-live="polite"></div>
+          </div>
+
+          <div class="page-actions"><a class="btn" href="#fabricate">Make the mold</a></div>
+        </section>
+
+        <!-- ===================== 2. FABRICATE ===================== -->
+        <section class="page" id="fabricate" data-page="fabricate" aria-labelledby="fab-title" hidden>
+          <p class="eyebrow">Step 2 · NanoPrint</p>
+          <h1 id="fab-title" tabindex="-1">Fabricate the mold</h1>
+          <p class="intro">A focused electron beam writes your molds into a positive resist: wherever enough energy lands, the resist dissolves and a mold opens. But electrons scatter, so energy also lands where you did not aim. This is the proximity effect.</p>
+
+          <ol class="process" aria-label="How the chip is made">
+            <li class="tilt"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="44" width="104" height="16" rx="3" fill="#3a2730"/><rect x="8" y="34" width="104" height="10" rx="2" fill="#f4c9cf"/><path d="M60 6 v18" stroke="#9b1023" stroke-width="3" stroke-linecap="round"/><path d="M52 18 l8 8 8-8" fill="none" stroke="#9b1023" stroke-width="3" stroke-linecap="round"/></svg><span class="pnum">1</span><p>Coat the chip with resist</p></li>
+            <li class="tilt"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="44" width="104" height="16" rx="3" fill="#3a2730"/><rect x="8" y="34" width="104" height="10" rx="2" fill="#f4c9cf"/><path d="M60 4 L60 34" stroke="#deb646" stroke-width="3"/><circle cx="60" cy="38" r="9" fill="#deb646" opacity=".35"/><circle cx="60" cy="38" r="15" fill="#deb646" opacity=".15"/></svg><span class="pnum">2</span><p>Write the molds with electrons</p></li>
+            <li class="tilt"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="44" width="104" height="16" rx="3" fill="#3a2730"/><path d="M8 34 h20 v10 h-20z M40 34 h40 v10 h-40z M92 34 h20 v10 h-20z" fill="#f4c9cf"/><rect x="28" y="40" width="12" height="4" fill="#a8122b"/><rect x="80" y="40" width="12" height="4" fill="#a8122b"/></svg><span class="pnum">3</span><p>Develop: exposed resist dissolves, leaving molds</p></li>
+            <li class="tilt"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="44" width="104" height="16" rx="3" fill="#3a2730"/><path d="M8 34 h20 v10 h-20z M40 34 h40 v10 h-40z M92 34 h20 v10 h-20z" fill="#f4c9cf"/><rect x="28" y="34" width="12" height="10" fill="#d81e37"/><rect x="80" y="34" width="12" height="10" fill="#d81e37"/><path d="M34 8 q6 10 0 18 M86 8 q-6 10 0 18" stroke="#d81e37" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="pnum">4</span><p>Fill with a soft gel carrying hemoglobin</p></li>
+            <li class="tilt"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="44" width="104" height="16" rx="3" fill="#3a2730"/><path d="M8 34 h20 v10 h-20z M40 34 h40 v10 h-40z M92 34 h20 v10 h-20z" fill="#f4c9cf"/><ellipse cx="38" cy="16" rx="13" ry="6" fill="#d81e37"/><ellipse cx="38" cy="15" rx="4" ry="2" fill="#8e0a1e"/><ellipse cx="84" cy="22" rx="13" ry="6" fill="#d81e37"/><ellipse cx="84" cy="21" rx="4" ry="2" fill="#8e0a1e"/></svg><span class="pnum">5</span><p>Release: out come artificial blood cells</p></li>
+          </ol>
+
+          <div class="cols cols-fab">
+            <div class="panel">
+              <h2>Electron dose</h2>
+              <div class="control">
+                <div class="control-row">
+                  <label for="dose-range">Dose (relative to nominal)</label>
+                  <output id="dose-value" for="dose-range">1.00</output>
+                </div>
+                <input type="range" id="dose-range" min="0.5" max="2" step="0.05" value="1" aria-describedby="dose-help">
+                <p class="hint" id="dose-help">0.50 to 2.00. The simulation reruns when you let go.</p>
+              </div>
+              <h3>Scattering constants</h3>
+              <div class="tiles tiles-small" id="litho-constants"></div>
+
+              <h3>Try a failure on purpose</h3>
+              <div class="presets" id="presets">
+                <button type="button" class="btn btn-small btn-warn" data-preset="fuse">Fuse the cells</button>
+                <button type="button" class="btn btn-small btn-warn" data-preset="dimple">Close the dimples</button>
+                <button type="button" class="btn btn-small btn-warn" data-preset="under">Under-expose</button>
+                <button type="button" class="btn btn-small btn-ghost" data-preset="default">Back to default</button>
+              </div>
+              <p class="preset-explain" id="preset-explain" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="panel">
+              <div class="tabs tabs-wrap" role="tablist" aria-label="Fabrication views" data-tabs="fab-views">
+                <button type="button" role="tab" id="tab-fe3" aria-controls="view-fe3" aria-selected="true">3D energy</button>
+                <button type="button" role="tab" id="tab-fm3" aria-controls="view-fm3" aria-selected="false" tabindex="-1">3D mold</button>
+                <button type="button" role="tab" id="tab-fc3" aria-controls="view-fc3" aria-selected="false" tabindex="-1">3D cells</button>
+                <button type="button" role="tab" id="tab-fe2" aria-controls="view-fe2" aria-selected="false" tabindex="-1">Energy map</button>
+                <button type="button" role="tab" id="tab-fc2" aria-controls="view-fc2" aria-selected="false" tabindex="-1">Cells made</button>
+              </div>
+              <div class="view-stage">
+                <div role="tabpanel" id="view-fe3" aria-labelledby="tab-fe3">
+                  <canvas class="canvas3d" id="fab-energy3d" tabindex="0" aria-label="3D landscape of electron energy times dose across the chip. Red peaks rise above a glass plane at the development threshold and open into molds. Drag or use arrow keys to rotate."></canvas>
+                  <div class="view-foot"><p class="note">Height = electron energy x dose. Glass plane = threshold: red peaks above it open into molds.</p><button type="button" class="btn btn-ghost btn-small" data-reset="fab-energy3d">Reset view</button></div>
+                </div>
+                <div role="tabpanel" id="view-fm3" aria-labelledby="tab-fm3" hidden>
+                  <canvas class="canvas3d" id="fab-mold3d" tabindex="0" aria-label="3D model of the resist after development, showing the molds as they really opened, including any merged hollows. Drag or use arrow keys to rotate."></canvas>
+                  <div class="view-foot"><p class="note">The resist after development. Merged hollows mean fused cells.</p><button type="button" class="btn btn-ghost btn-small" data-reset="fab-mold3d">Reset view</button></div>
+                </div>
+                <div role="tabpanel" id="view-fc3" aria-labelledby="tab-fc3" hidden>
+                  <canvas class="canvas3d" id="fab-cells3d" tabindex="0" aria-label="3D view of the artificial blood cells each mold cast, lying on the chip. Red cells are good, amber are misshapen, dark are fused, gaps are molds that never opened. Drag or use arrow keys to rotate."></canvas>
+                  <div class="view-foot"><p class="note"><span class="key key-good">Red: good</span> <span class="key key-mis">Amber: misshapen</span> <span class="key key-fused">Dark: fused</span> Gaps: molds that never opened.</p><button type="button" class="btn btn-ghost btn-small" data-reset="fab-cells3d">Reset view</button></div>
+                </div>
+                <div role="tabpanel" id="view-fe2" aria-labelledby="tab-fe2" hidden>
+                  <canvas class="canvas2d" id="fab-energy2d" tabindex="0" aria-label="Heat map of electron energy times dose. Areas that opened are tinted crimson. Scroll to zoom, drag to pan."></canvas>
+                  <div class="view-foot"><p class="note"><span class="ramp" aria-hidden="true"></span> Pale to pink: below threshold, stays closed. Crimson: opened.</p><button type="button" class="btn btn-ghost btn-small" data-reset="fab-energy2d">Reset view</button></div>
+                </div>
+                <div role="tabpanel" id="view-fc2" aria-labelledby="tab-fc2" hidden>
+                  <canvas class="canvas2d" id="fab-cells2d" tabindex="0" aria-label="Map of the opened areas coloured by what each mold cast: good, misshapen or fused. Scroll to zoom, drag to pan."></canvas>
+                  <div class="view-foot"><p class="note"><span class="key key-good2">Green: good</span> <span class="key key-mis">Amber: misshapen</span> <span class="key key-bad">Red: fused</span> Dashed circle: never opened.</p><button type="button" class="btn btn-ghost btn-small" data-reset="fab-cells2d">Reset view</button></div>
+                </div>
+                <div class="busy" id="fab-busy" hidden><span class="spinner" aria-hidden="true"></span>Simulating exposure...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="fab-result" aria-live="polite">
+            <h2>What came out</h2>
+            <p class="result-line" id="fab-summary"></p>
+            <div class="tiles" id="fab-tiles"></div>
+          </div>
+
+          <div class="page-actions"><a class="btn btn-ghost" href="#design">Back to design</a><a class="btn" href="#sense">Measure the cells</a></div>
+        </section>
+
+        <!-- ===================== 3. SENSE ===================== -->
+        <section class="page" id="sense" data-page="sense" aria-labelledby="sense-title" hidden>
+          <p class="eyebrow">Step 3 · NanoSense</p>
+          <h1 id="sense-title" tabindex="-1">Sense every cell</h1>
+          <p class="intro">The cells leave the molds and flow one by one between two nano-electrodes on the same chip. Each cell briefly blocks the current. At low frequency the blip measures volume; at high frequency the current passes through the cell's skin and reports what is inside. A fused pair makes a blip with two humps. This is impedance cytometry. All signals here are simulated.</p>
+
+          <div class="empty-state" id="sense-empty" hidden>
+            <p><strong>No cells to measure.</strong> No molds opened, so the chip made no cells. Go back to Fabricate and raise the dose or change the design.</p>
+            <a class="btn" href="#fabricate">Back to Fabricate</a>
+          </div>
+
+          <div id="sense-content">
+            <div class="panel">
+              <h2>Your cells passing the sensor, live</h2>
+              <canvas class="canvas3d canvas-wide" id="sense-3d" tabindex="0" aria-label="3D close-up of the sensor: a dark chip with two pairs of gold electrodes reaching into a glass channel. The cells your chip made flow along the channel and are labelled Good, Misshapen or Fused as they pass the electrodes. Drag or use arrow keys to rotate."></canvas>
+              <div class="view-foot"><p class="note">The cells your chip actually made, coloured by what they really are. <span class="key key-good">Red: good</span> <span class="key key-mis">Amber: misshapen</span> <span class="key key-fused">Dark: fused</span></p><button type="button" class="btn btn-ghost btn-small" data-reset="sense-3d">Reset view</button></div>
+            </div>
+
+            <div class="feature-cards">
+              <article class="card tilt"><h3>Size signal</h3><p>How deep the low-frequency blip is. Bigger cells block more current. A fused pair reads about twice as big.</p></article>
+              <article class="card tilt"><h3>Length</h3><p>How long the blip lasts as the cell passes. A fused pair is about two cells long.</p></article>
+              <article class="card tilt"><h3>Inside signal</h3><p>The high-frequency current passes through the cell's skin and senses what is inside. A cell whose dimple closed is fuller, so it reads higher.</p></article>
+              <article class="card tilt"><h3>Double peak</h3><p>Does the blip have two humps? A fused pair passes as two cells stuck together, so it does.</p></article>
+            </div>
+
+            <div class="cols">
+              <div class="panel">
+                <h2>Signal as cells pass the electrodes</h2>
+                <canvas class="canvas2d canvas-chart" id="sense-trace" aria-label="Line chart of the current dip over time for the first cells. One bump per cell; fused cells make a double bump. A coloured tick under each bump shows the true class."></canvas>
+                <p class="legend"><span class="key key-line-lf">Low frequency (size)</span> <span class="key key-line-hf">High frequency (inside)</span> Ticks: <span class="key key-good">good</span> <span class="key key-mis">misshapen</span> <span class="key key-fused">fused</span></p>
+                <p class="note">Each bump is one cell passing between the electrodes: its height gives the size, its width the length, and a double bump means two cells stuck together.</p>
+              </div>
+              <div class="panel">
+                <h2>What your mold really made</h2>
+                <canvas class="canvas2d canvas-chart" id="sense-bars" aria-label="Bar chart of how many cells came out good, misshapen, fused, and how many molds never opened."></canvas>
+                <p class="note">This is the truth from the simulation. The sensor and classifier have to discover it on their own.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-actions"><a class="btn btn-ghost" href="#fabricate">Back to fabricate</a><a class="btn" href="#identify">Sort the cells</a></div>
+        </section>
+
+        <!-- ===================== 4. IDENTIFY ===================== -->
+        <section class="page" id="identify" data-page="identify" aria-labelledby="id-title" hidden>
+          <p class="eyebrow">Step 4</p>
+          <h1 id="id-title" tabindex="-1">Identify and approve</h1>
+          <p class="intro">A simple classifier (5 nearest neighbours) compares each cell's four signals with labelled examples and calls it good, misshapen or fused. A batch is approved only if at least 90% of the molds made cells it calls good, and at most 2% of the cells look fused.</p>
+
+          <div class="verdict" id="id-verdict" aria-live="polite"></div>
+
+          <div class="tiles tiles-score" id="id-tiles"></div>
+
+          <div class="cols">
+            <div class="panel">
+              <h2>Where it gets confused</h2>
+              <div class="table-wrap">
+                <table class="confusion" id="id-confusion">
+                  <caption>Rows: what the cell really is. Columns: what the classifier said.</caption>
+                </table>
+              </div>
+              <div class="explain" id="id-explain"></div>
+            </div>
+            <div class="panel">
+              <h2>Three signals, one 3D picture</h2>
+              <canvas class="canvas3d" id="id-scatter" tabindex="0" aria-label="Rotatable 3D scatter plot. Across: size signal. Depth: inside signal. Up: length. Faint dots are training examples; shaded spheres are your cells, coloured by what they really are, with a dark ring around cells the classifier got wrong. Drag or use arrow keys to rotate."></canvas>
+              <div class="view-foot">
+                <p class="legend"><span class="key key-good">Good</span> <span class="key key-mis">Misshapen</span> <span class="key key-fused">Fused</span> <span class="key key-ring">Ringed: classified wrong</span> <span class="key key-train">Faint: training examples</span></p>
+                <button type="button" class="btn btn-ghost btn-small" data-reset="id-scatter">Reset view</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-actions"><a class="btn btn-ghost" href="#sense">Back to sense</a><a class="btn" href="#learn">Learn the science</a></div>
+        </section>
+
+        <!-- ===================== LEARN ===================== -->
+        <section class="page" id="learn" data-page="learn" aria-labelledby="learn-title" hidden>
+          <p class="eyebrow">The science</p>
+          <h1 id="learn-title" tabindex="-1">Learn how it works</h1>
+          <p class="intro">The ideas behind each step, in plain language.</p>
+          <div class="learn-grid">
+            <article class="card tilt">
+              <h2>What artificial blood is</h2>
+              <p>Artificial red blood cells pack hemoglobin, the oxygen-carrying protein, into lab-made particles. Unlike donated blood, they could be stored for years and given to anyone, whatever their blood type. One real design, ErythroMer, is a donut-shaped particle about one fiftieth the size of a red blood cell.</p>
+            </article>
+            <article class="card tilt">
+              <h2>Why the shape matters</h2>
+              <p>A red blood cell is a flattened disc with a dimple in the middle. That donut shape gives it more surface for swapping oxygen, and lets it fold to squeeze through vessels narrower than itself. Smaller particles have even more surface for their volume.</p>
+            </article>
+            <article class="card tilt">
+              <h2>Molding cells with nanofabrication</h2>
+              <p>Researchers at the University of North Carolina used molds made by lithography (a method called PRINT) to cast soft gel particles shaped like red blood cells and loaded with hemoglobin. Crimson Nano imagines the same process with molds written by an electron beam, at a smaller scale.</p>
+            </article>
+            <article class="card tilt">
+              <h2>The proximity effect</h2>
+              <p>Electrons in the beam scatter as they enter the resist. Most stay close to where they land (forward scattering, range alpha = 20 nm), but some bounce back up from the chip and spread over about a micrometre (back scattering, beta = 1000 nm). The model adds these two Gaussian blurs, with the wide one weighted by eta = 0.6. So molds packed close together share stray energy and merge, and a tiny dimple gets filled in by electrons from its own ring.</p>
+            </article>
+            <article class="card tilt">
+              <h2>Sensing one cell at a time</h2>
+              <p>In impedance cytometry, cells flow between electrodes and each one briefly blocks the current. At low frequency the cell acts like an insulator, so the dip measures its volume. At high frequency the current passes through its thin skin and reports what is inside. Two cells stuck together give two humps.</p>
+            </article>
+            <article class="card tilt">
+              <h2>From the heart to the brain</h2>
+              <p>After major blood loss the heart has too little blood to pump, and the brain can be starved of oxygen within minutes. Artificial blood must reach it through the smallest vessels. Misshapen cells carry less oxygen, and fused cells are big enough to block small vessels, so both must be caught before a batch is used.</p>
+            </article>
+            <article class="card tilt">
+              <h2>What this model leaves out</h2>
+              <p>It ignores the gel chemistry, how the molds are filled and the cells released, resist development over time, and sensor drift. The sensor signals and the classifier's training data are simulated. Crimson Nano is a teaching model: it does not predict real devices and it is not a medical tool.</p>
+            </article>
+          </div>
+
+          <div class="panel sources">
+            <h2>Sources</h2>
+            <ul>
+              <li>Chen K., Merkel T.J., DeSimone J.M. et al. (2012). Low modulus biomimetic microgel particles with high loading of hemoglobin. <em>Biomacromolecules</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3438367" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC3438367</a></li>
+              <li>Merkel T.J. et al. (2011). Using mechanobiological mimicry of red blood cells to extend circulation times of hydrogel microparticles. <em>PNAS</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3021010" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC3021010</a></li>
+              <li>University of Illinois (2016). Nano blood cells could offer convenient, portable alternative to transfusion (ErythroMer). <a href="https://grainger.illinois.edu/news/stories/29196" target="_blank" rel="noopener">grainger.illinois.edu/news/stories/29196</a></li>
+              <li>Penn State (2025). $2.7M NIH grant to fund next generation of synthetic blood. <a href="https://news.engr.psu.edu/2025/pan-dipanjan-synthetic-blood-nih-grant.aspx" target="_blank" rel="noopener">news.engr.psu.edu/2025/pan-dipanjan-synthetic-blood-nih-grant.aspx</a></li>
+            </ul>
+          </div>
+
+          <div class="page-actions"><a class="btn btn-ghost" href="#home">Back to the start</a><a class="btn" href="#design">Build the chip</a></div>
+        </section>
+      </div>
+
+      <aside class="summary glass" id="summary" aria-label="Current chip summary">
+        <h2>Your chip</h2>
+        <p class="summary-note" id="summary-note" hidden>Using the default design. Change it in step 1.</p>
+        <dl>
+          <div><dt>Design</dt><dd id="sum-design"></dd></div>
+          <div><dt>Dose</dt><dd id="sum-dose"></dd></div>
+          <div><dt>Mold</dt><dd id="sum-mold"></dd></div>
+          <div><dt>Batch</dt><dd id="sum-batch"></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="credit">Designed by Ashley Siddiqui</p>
+    <p>Crimson Nano is an educational model. All data is simulated; it does not predict real devices and is not a medical tool.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/lithography.js"></script>
+  <script src="js/defects.js"></script>
+  <script src="js/sensors.js"></script>
+  <script src="js/classifier.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/three.js"></script>
+  <script src="js/ui-design.js"></script>
+  <script src="js/ui-fabricate.js"></script>
+  <script src="js/ui-sense.js"></script>
+  <script src="js/ui-identify.js"></script>
+  <script src="js/ui-effects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
